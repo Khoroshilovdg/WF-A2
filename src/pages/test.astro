@@ -1,0 +1,29 @@
+---
+import { supabase } from '../lib/supabaseClient.js';
+
+// Пробуем получить 1 запись из таблицы articles
+const { data, error } = await supabase
+  .from('articles')
+  .select('*')
+  .limit(1);
+
+if (error) {
+  console.error(error);
+}
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Supabase Test</title>
+  </head>
+  <body>
+    <h1>Supabase Test Page</h1>
+    {error && <p style="color:red">Ошибка: {error.message}</p>}
+    {data && data.length > 0 ? (
+      <pre>{JSON.stringify(data, null, 2)}</pre>
+    ) : (
+      <p>Нет данных в таблице articles</p>
+    )}
+  </body>
+</html>
