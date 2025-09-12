@@ -1,15 +1,15 @@
-// @ts-check
+// astro.config.mjs
 import { defineConfig } from 'astro/config';
-
 import tailwindcss from '@tailwindcss/vite';
+// @ts-ignore-next-line
+import node from '@astrojs/node';
 
-import netlify from '@astrojs/netlify';
-
-// https://astro.build/config
 export default defineConfig({
   vite: {
     plugins: [tailwindcss()]
   },
-
-  adapter: netlify()
+  output: 'server',
+  adapter: node({
+    mode: 'standalone', // 👈 Обязательно!
+  }),
 });

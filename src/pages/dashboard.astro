@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { supabase } from "../lib/supabaseClient";
+
+// ✅ ПРАВИЛЬНЫЙ ИМПОРТ ДЛЯ ASTRO v3.0+
+import { redirect } from 'astro:server';
+
+const { data: { session } } = await supabase.auth.getSession();
+
+if (!session) {
+  redirect('/login'); // Теперь работает!
+}
+---
+
+<BaseLayout>
+  <div class="max-w-2xl mx-auto p-8">
+    <h1 class="text-3xl font-bold mb-6 font-serif">Добро пожаловать!</h1>
+    <p class="text-lg mb-4">Вы успешно вошли в систему.</p>
+    <p class="mb-6">Ваш email: {session?.user?.email || 'Неизвестно'}</p>
+    <a href="/" class="text-blue-600 hover:underline">Вернуться на главную</a>
+  </div>
+</BaseLayout>
